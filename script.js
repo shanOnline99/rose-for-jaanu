@@ -13,7 +13,7 @@ bloomBtn.addEventListener("click", () => {
     garden.classList.add("bloomed");
     document.querySelector(".scene").classList.add("revealed");
 
-    intro.textContent = "Every petal is a little reminder of my love for you.";
+    intro.textContent = "Every petal is a little reminder of my attention for you.";
     bloomBtn.textContent = "❤️ Bloomed with love";
 
     releaseHearts(24);
