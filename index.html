@@ -6,10 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100711">
   <title>A Rose for Jaanu 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Canvas for falling rose petals, cursor trails, and sparkle bursts -->
+  <canvas id="fxCanvas" class="fx-canvas"></canvas>
   <div class="stars" aria-hidden="true"></div>
   <div class="hearts" id="hearts" aria-hidden="true"></div>
 
@@ -22,6 +29,7 @@
       I have something blooming just for you
     </p>
 
+    <!-- Flower Garden -->
     <div class="garden" id="garden">
       <div class="glow"></div>
 
@@ -30,36 +38,81 @@
         <div class="leaf leaf-left"></div>
         <div class="leaf leaf-right"></div>
 
-        <div class="flower">
-          <div class="petal petal-outer p1"></div>
-          <div class="petal petal-outer p2"></div>
-          <div class="petal petal-outer p3"></div>
-          <div class="petal petal-outer p4"></div>
-          <div class="petal petal-outer p5"></div>
-          <div class="petal petal-outer p6"></div>
-          <div class="petal petal-middle p7"></div>
-          <div class="petal petal-middle p8"></div>
-          <div class="petal petal-middle p9"></div>
-          <div class="petal petal-inner p10"></div>
-          <div class="petal petal-inner p11"></div>
-          <div class="petal petal-inner p12"></div>
-          <div class="center"></div>
+        <div class="flower" id="flower">
+          <div class="petal petal-outer p1" data-index="1" title="Tap me!"></div>
+          <div class="petal petal-outer p2" data-index="2" title="Tap me!"></div>
+          <div class="petal petal-outer p3" data-index="3" title="Tap me!"></div>
+          <div class="petal petal-outer p4" data-index="4" title="Tap me!"></div>
+          <div class="petal petal-outer p5" data-index="5" title="Tap me!"></div>
+          <div class="petal petal-outer p6" data-index="6" title="Tap me!"></div>
+          <div class="petal petal-middle p7" data-index="7" title="Tap me!"></div>
+          <div class="petal petal-middle p8" data-index="8" title="Tap me!"></div>
+          <div class="petal petal-middle p9" data-index="9" title="Tap me!"></div>
+          <div class="petal petal-inner p10" data-index="10" title="Tap me!"></div>
+          <div class="petal petal-inner p11" data-index="11" title="Tap me!"></div>
+          <div class="petal petal-inner p12" data-index="12" title="Tap me!"></div>
+          <div class="center" title="The core of my heart"></div>
         </div>
       </div>
     </div>
 
+    <!-- Hint to tap petals (revealed after blooming) -->
+    <p class="petal-hint" id="petalHint">
+      <em>Tap individual petals on the rose to discover secret notes</em>
+    </p>
+
+    <!-- Bloom Button -->
     <button id="bloomBtn">🌹 Make my rose bloom</button>
 
-    <section class="love-note" id="loveNote" aria-live="polite">
-      <p class="note-title">Just for you, my Crush ❤️</p>
-      <p id="message">
-        I wanted to do something a little different
-        something that could make you smile and remind you that you’re special to me.
-        I may not always know the perfect words to say
-        but I hope this little rose tells you what my heart has been trying to say.
-        So, this one is just for you.
-      </p>
+    <!-- Wax-Sealed Envelope Reveal Section -->
+    <div class="envelope-section" id="envelopeSection" aria-live="polite">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-label">For Jaanu ❤️</div>
+        <div class="wax-seal" id="waxSeal" role="button" tabindex="0" aria-label="Break wax seal and open envelope">
+          <div class="seal-inner">
+            <span class="seal-symbol">🌹</span>
+            <span class="seal-text">JAANU</span>
+          </div>
+          <span class="seal-hint">Tap seal to open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Letter & Polaroid Container (Slides out when envelope opens) -->
+    <section class="letter-stage" id="letterStage">
+      <!-- Vintage Polaroid Memory Card -->
+      <div class="polaroid-card" id="polaroidCard">
+        <div class="tape-strip"></div>
+        <div class="polaroid-photo">
+          <img id="polaroidImg" src="jaanu.jpeg" alt="A cherished memory of Jaanu"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'300\' viewBox=\'0 0 300 300\'><defs><linearGradient id=\'bg\' x1=\'0%\' y1=\'0%\' x2=\'100%\' y2=\'100%\'><stop offset=\'0%\' stop-color=\'%233e142a\'/><stop offset=\'100%\' stop-color=\'%231a0815\'/></linearGradient></defs><rect width=\'300\' height=\'300\' fill=\'url(%23bg)\'/><circle cx=\'150\' cy=\'130\' r=\'55\' fill=\'%23ff4d79\' opacity=\'0.2\' filter=\'blur(20px)\'/><path d=\'M150 165 C130 140 100 120 100 95 C100 70 120 50 145 50 C155 50 165 58 150 72 C135 58 145 50 155 50 C180 50 200 70 200 95 C200 120 170 140 150 165 Z\' fill=\'%23ff5e88\' opacity=\'0.85\'/><text x=\'150\' y=\'215\' fill=\'%23ffd1df\' font-family=\'sans-serif\' font-size=\'15\' text-anchor=\'middle\' letter-spacing=\'2\'>HI FAVORITE SMILE</text><text x=\'150\' y=\'240\' fill=\'%23ff8ea8\' font-family=\'sans-serif\' font-size=\'12\' text-anchor=\'middle\'></text></svg>';">
+        </div>
+        <p class="polaroid-caption">Favorite smile</p>
+      </div>
+
+      <!-- Love Note with Typewriter Effect -->
+      <div class="love-note" id="loveNote">
+        <p class="note-title">Just for you, my Crush ❤️</p>
+        <div class="typewriter-box">
+          <p id="message"></p>
+          <span class="typewriter-cursor" id="cursor">|</span>
+        </div>
+        <button class="skip-btn" id="skipBtn" style="display: none;">Show full note</button>
+      </div>
     </section>
+
+    <!-- Modal for "Reasons Why You're Special" Petal Notes -->
+    <div class="reason-modal" id="reasonModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="reason-backdrop" id="reasonBackdrop"></div>
+      <div class="reason-card">
+        <p class="reason-petal-tag">Petal #<span id="reasonNumber">1</span> of 12</p>
+        <h3 class="reason-heading">Why You're Special</h3>
+        <p class="reason-quote" id="reasonQuote">"Your smile makes everything better."</p>
+        <button class="reason-close-btn" id="reasonCloseBtn">Keep this</button>
+      </div>
+    </div>
   </main>
 
   <script src="script.js"></script>
