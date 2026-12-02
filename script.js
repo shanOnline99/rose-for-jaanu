@@ -425,7 +425,8 @@ window.addEventListener("click", (e) => {
 // ==========================================
 // 6. ✈️ Win-Win Real Rose Delivery & Weekend Calendar
 // ==========================================
-const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/shanonline99@gmail.com";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "f405ef10-b961-4442-b4af-ae97810b13b1";
 
 const paperPlaneFab = document.getElementById("paperPlaneFab");
 const openRoseModalFromTimeline = document.getElementById("openRoseModalFromTimeline");
@@ -688,7 +689,7 @@ function populateSuccessDetails(choiceLabel, dateStr, placeStr) {
   });
 }
 
-// Submit form to shanonline99@gmail.com via FormSubmit AJAX
+// Submit form to shanonline99@gmail.com via Web3Forms
 realRoseForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   formError.textContent = "";
@@ -714,35 +715,36 @@ realRoseForm.addEventListener("submit", async (e) => {
     ? "Hand Real Rose in Person (Weekend Date) 🤝✨"
     : "Deliver Real Rose to Me 🚚🌹";
 
-  const payload = {
-    _subject: isInPerson
+  const formData = new FormData();
+  formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+  formData.append(
+    "subject",
+    isInPerson
       ? `🌹 Jaanu's Real Rose Meetup (${selectedWeekendText})`
-      : "🌹 Jaanu's Real Rose Delivery Address",
-    _captcha: "false",
-    _template: "table",
-    Choice: choiceLabel
-  };
-
+      : "🌹 Jaanu's Real Rose Delivery Address"
+  );
+  formData.append("from_name", "A Rose for Jaanu 🌹");
+  formData.append("Choice", choiceLabel);
   if (isInPerson) {
-    payload.Weekend_Date = selectedWeekendText;
+    formData.append("Weekend Date", selectedWeekendText);
   }
-  payload[isInPerson ? "Meetup_Place" : "Delivery_Address"] = placeValue;
+  formData.append(isInPerson ? "Meetup Place" : "Delivery Address", placeValue);
 
   sendPlaneBtn.disabled = true;
   sendBtnText.textContent = "Folding paper plane... ✈️";
 
   try {
-    const response = await fetch(EMAIL_ENDPOINT, {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(payload)
+      body: formData
     });
 
-    if (!response.ok) {
-      throw new Error("Email service returned an error");
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Email service returned an error");
     }
 
     triggerPaperPlaneFlight();
