@@ -13,6 +13,7 @@ const envelopeSection = document.getElementById("envelopeSection");
 const envelope = document.getElementById("envelope");
 const waxSeal = document.getElementById("waxSeal");
 const letterStage = document.getElementById("letterStage");
+const journeySection = document.getElementById("journeySection");
 const messageEl = document.getElementById("message");
 const cursorEl = document.getElementById("cursor");
 const skipBtn = document.getElementById("skipBtn");
@@ -106,6 +107,13 @@ bloomBtn.addEventListener("click", () => {
       envelopeSection.classList.add("show");
       envelopeSection.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 2400);
+
+    // Glide in the floating paper plane for the real rose delivery
+    setTimeout(() => {
+      if (paperPlaneFab) {
+        paperPlaneFab.classList.add("visible");
+      }
+    }, 3000);
   }
 });
 
@@ -140,6 +148,7 @@ function openEnvelope() {
     setTimeout(() => {
       envelopeSection.style.display = "none";
       letterStage.classList.add("visible");
+      journeySection.classList.add("visible");
       letterStage.scrollIntoView({ behavior: "smooth", block: "center" });
       startTypewriter();
     }, 600);
@@ -408,8 +417,364 @@ window.addEventListener("touchmove", (e) => {
 // Click anywhere for a delicate mini burst
 window.addEventListener("click", (e) => {
   // Only burst if not clicking buttons or interactive elements
-  if (!e.target.closest("button, .wax-seal, .petal")) {
+  if (!e.target.closest("button, a, input, textarea, .wax-seal, .petal, .rose-modal-card")) {
     createBurst(e.clientX, e.clientY, 10);
+  }
+});
+
+// ==========================================
+// 6. ✈️ Win-Win Real Rose Delivery & Weekend Calendar
+// ==========================================
+const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/shanonline99@gmail.com";
+
+const paperPlaneFab = document.getElementById("paperPlaneFab");
+const openRoseModalFromTimeline = document.getElementById("openRoseModalFromTimeline");
+const launchPlane = document.getElementById("launchPlane");
+
+const realRoseModal = document.getElementById("realRoseModal");
+const realRoseBackdrop = document.getElementById("realRoseBackdrop");
+const realRoseClose = document.getElementById("realRoseClose");
+
+const stepChoice = document.getElementById("stepChoice");
+const stepForm = document.getElementById("stepForm");
+const stepSuccess = document.getElementById("stepSuccess");
+
+const chooseDeliveryBtn = document.getElementById("chooseDeliveryBtn");
+const chooseInPersonBtn = document.getElementById("chooseInPersonBtn");
+const stepBackBtn = document.getElementById("stepBackBtn");
+
+const formBadge = document.getElementById("formBadge");
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+const placeLabel = document.getElementById("placeLabel");
+const calendarGroup = document.getElementById("calendarGroup");
+const placeChips = document.getElementById("placeChips");
+const placeInput = document.getElementById("placeInput");
+const formError = document.getElementById("formError");
+const realRoseForm = document.getElementById("realRoseForm");
+const sendPlaneBtn = document.getElementById("sendPlaneBtn");
+const sendBtnText = document.getElementById("sendBtnText");
+
+const calMonthLabel = document.getElementById("calMonthLabel");
+const calPrevBtn = document.getElementById("calPrevBtn");
+const calNextBtn = document.getElementById("calNextBtn");
+const calDays = document.getElementById("calDays");
+const selectedDateDisplay = document.getElementById("selectedDateDisplay");
+
+const successSummary = document.getElementById("successSummary");
+const successDetails = document.getElementById("successDetails");
+const successCloseBtn = document.getElementById("successCloseBtn");
+
+let selectedMode = null; // "delivery" | "in-person"
+let selectedWeekendDate = null; // Date object
+let selectedWeekendText = "";
+
+const todayNow = new Date();
+const todayMidnight = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate());
+
+// Check if current month still has any weekend days left; if not, start on next month
+function getInitialCalendarMonth() {
+  const year = todayMidnight.getFullYear();
+  const month = todayMidnight.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let d = todayMidnight.getDate(); d <= daysInMonth; d++) {
+    const dow = new Date(year, month, d).getDay();
+    if (dow === 0 || dow === 6) {
+      return { year, month };
+    }
+  }
+  const next = new Date(year, month + 1, 1);
+  return { year: next.getFullYear(), month: next.getMonth() };
+}
+
+const minCal = getInitialCalendarMonth();
+let calYear = minCal.year;
+let calMonth = minCal.month;
+
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+const DAY_NAMES = [
+  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+];
+
+function renderWeekendCalendar() {
+  calMonthLabel.textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+  calDays.innerHTML = "";
+
+  // Disable Prev button if on the earliest allowed month
+  const isAtMinMonth = calYear === minCal.year && calMonth === minCal.month;
+  calPrevBtn.disabled = isAtMinMonth;
+
+  // Limit browsing to 6 months ahead
+  const monthsAhead = (calYear - minCal.year) * 12 + (calMonth - minCal.month);
+  calNextBtn.disabled = monthsAhead >= 6;
+
+  const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  // Leading empty slots
+  for (let i = 0; i < firstDayOfWeek; i++) {
+    const empty = document.createElement("span");
+    empty.className = "cal-day empty";
+    calDays.appendChild(empty);
+  }
+
+  // Render days 1..daysInMonth
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cellDate = new Date(calYear, calMonth, day);
+    const dow = cellDate.getDay();
+    const isWeekend = dow === 0 || dow === 6; // Sunday (0) or Saturday (6)
+    const isUpcomingOrToday = cellDate >= todayMidnight;
+    const isSelectable = isWeekend && isUpcomingOrToday;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day";
+    btn.textContent = day;
+
+    if (isSelectable) {
+      btn.classList.add("weekend-available");
+      btn.setAttribute("aria-label", `${DAY_NAMES[dow]}, ${MONTH_NAMES[calMonth]} ${day}, ${calYear}`);
+
+      if (
+        selectedWeekendDate &&
+        selectedWeekendDate.getFullYear() === calYear &&
+        selectedWeekendDate.getMonth() === calMonth &&
+        selectedWeekendDate.getDate() === day
+      ) {
+        btn.classList.add("selected");
+      }
+
+      btn.addEventListener("click", () => {
+        selectedWeekendDate = cellDate;
+        selectedWeekendText = `${DAY_NAMES[dow]}, ${MONTH_NAMES[calMonth]} ${day}, ${calYear}`;
+        selectedDateDisplay.textContent = `Selected: ${selectedWeekendText} ✨`;
+        formError.textContent = "";
+        renderWeekendCalendar();
+      });
+    } else {
+      btn.classList.add("disabled");
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+    }
+
+    calDays.appendChild(btn);
+  }
+}
+
+calPrevBtn.addEventListener("click", () => {
+  if (calPrevBtn.disabled) return;
+  calMonth--;
+  if (calMonth < 0) {
+    calMonth = 11;
+    calYear--;
+  }
+  renderWeekendCalendar();
+});
+
+calNextBtn.addEventListener("click", () => {
+  if (calNextBtn.disabled) return;
+  calMonth++;
+  if (calMonth > 11) {
+    calMonth = 0;
+    calYear++;
+  }
+  renderWeekendCalendar();
+});
+
+function showModalStep(stepEl) {
+  [stepChoice, stepForm, stepSuccess].forEach((el) => el.classList.remove("active"));
+  stepEl.classList.add("active");
+}
+
+function openRealRoseModal() {
+  realRoseModal.classList.add("active");
+  realRoseModal.setAttribute("aria-hidden", "false");
+  showModalStep(stepChoice);
+  formError.textContent = "";
+}
+
+function closeRealRoseModal() {
+  realRoseModal.classList.remove("active");
+  realRoseModal.setAttribute("aria-hidden", "true");
+}
+
+paperPlaneFab.addEventListener("click", openRealRoseModal);
+if (openRoseModalFromTimeline) {
+  openRoseModalFromTimeline.addEventListener("click", openRealRoseModal);
+}
+realRoseClose.addEventListener("click", closeRealRoseModal);
+realRoseBackdrop.addEventListener("click", closeRealRoseModal);
+successCloseBtn.addEventListener("click", closeRealRoseModal);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && realRoseModal.classList.contains("active")) {
+    closeRealRoseModal();
+  }
+});
+
+// Configure Step 2 based on Win-Win Choice
+function enterFormStep(mode) {
+  selectedMode = mode;
+  formError.textContent = "";
+
+  if (mode === "delivery") {
+    formBadge.textContent = "Real Rose Delivery 🚚🌹";
+    formTitle.textContent = "Where Should I Send It?";
+    formSubtitle.textContent = "Share any address or drop-off spot you're comfortable with.";
+    calendarGroup.style.display = "none";
+    placeLabel.textContent = "Delivery Address or Drop-off Spot";
+    placeInput.placeholder = "Home, workplace, or any spot you're comfortable sharing...";
+    placeChips.style.display = "none";
+  } else {
+    formBadge.textContent = "Weekend Rose Meetup 🤝✨";
+    formTitle.textContent = "Let's Pick a Weekend & Place!";
+    formSubtitle.textContent = "I'm free on weekends — pick a Saturday or Sunday and a place you like.";
+    calendarGroup.style.display = "block";
+    placeLabel.textContent = "2. Where Would You Like to Meet?";
+    placeInput.placeholder = "Type a café, restaurant, park, or tap a vibe above...";
+    placeChips.style.display = "flex";
+    renderWeekendCalendar();
+  }
+
+  showModalStep(stepForm);
+}
+
+chooseDeliveryBtn.addEventListener("click", () => enterFormStep("delivery"));
+chooseInPersonBtn.addEventListener("click", () => enterFormStep("in-person"));
+stepBackBtn.addEventListener("click", () => {
+  formError.textContent = "";
+  showModalStep(stepChoice);
+});
+
+// Place suggestion chips
+document.querySelectorAll(".place-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".place-chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    placeInput.value = chip.getAttribute("data-place");
+    formError.textContent = "";
+  });
+});
+
+// Launch flying paper plane visual effect
+function triggerPaperPlaneFlight() {
+  launchPlane.classList.remove("flying");
+  void launchPlane.offsetWidth; // restart animation
+  launchPlane.classList.add("flying");
+  createBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
+  releaseHearts(18);
+}
+
+// Render confirmation details safely via DOM nodes
+function populateSuccessDetails(choiceLabel, dateStr, placeStr) {
+  successDetails.innerHTML = "";
+  const rows = [["Choice", choiceLabel]];
+  if (selectedMode === "in-person" && dateStr) {
+    rows.push(["Weekend Date", dateStr]);
+  }
+  rows.push([selectedMode === "delivery" ? "Delivery Spot" : "Meetup Place", placeStr]);
+
+  rows.forEach(([label, val]) => {
+    const line = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}: `;
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(val));
+    successDetails.appendChild(line);
+  });
+}
+
+// Submit form to shanonline99@gmail.com via FormSubmit AJAX
+realRoseForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  formError.textContent = "";
+
+  const isInPerson = selectedMode === "in-person";
+  const placeValue = placeInput.value.trim();
+
+  if (isInPerson && (!selectedWeekendDate || !selectedWeekendText)) {
+    formError.textContent = "Please tap any glowing Saturday or Sunday on the calendar ✨";
+    return;
+  }
+
+  if (!placeValue) {
+    formError.textContent =
+      selectedMode === "delivery"
+        ? "Please enter a delivery address or drop-off spot 🌹"
+        : "Please choose or type a place to meet 🌹";
+    placeInput.focus();
+    return;
+  }
+
+  const choiceLabel = isInPerson
+    ? "Hand Real Rose in Person (Weekend Date) 🤝✨"
+    : "Deliver Real Rose to Me 🚚🌹";
+
+  const payload = {
+    _subject: isInPerson
+      ? `🌹 Jaanu's Real Rose Meetup (${selectedWeekendText})`
+      : "🌹 Jaanu's Real Rose Delivery Address",
+    _captcha: "false",
+    _template: "table",
+    Choice: choiceLabel
+  };
+
+  if (isInPerson) {
+    payload.Weekend_Date = selectedWeekendText;
+  }
+  payload[isInPerson ? "Meetup_Place" : "Delivery_Address"] = placeValue;
+
+  sendPlaneBtn.disabled = true;
+  sendBtnText.textContent = "Folding paper plane... ✈️";
+
+  try {
+    const response = await fetch(EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error("Email service returned an error");
+    }
+
+    triggerPaperPlaneFlight();
+    populateSuccessDetails(choiceLabel, isInPerson ? selectedWeekendText : "", placeValue);
+
+    successSummary.textContent = isInPerson
+      ? "It's a weekend plan, Jaanu! Can't wait to hand you that real rose in person 🌹"
+      : "Got your delivery details, Jaanu! Your real rose will be on its way soon 🌹";
+
+    showModalStep(stepSuccess);
+  } catch (err) {
+    // Graceful mailto fallback if offline or opened via file://
+    const subject = encodeURIComponent(
+      isInPerson ? `Real Rose Meetup - ${selectedWeekendText}` : "Real Rose Delivery for Jaanu"
+    );
+    const bodyLines = [`Choice: ${choiceLabel}`];
+    if (isInPerson) bodyLines.push(`Weekend Date: ${selectedWeekendText}`);
+    bodyLines.push(`${isInPerson ? "Place" : "Address"}: ${placeValue}`);
+    const body = encodeURIComponent(bodyLines.join("\n"));
+
+    formError.innerHTML = "";
+    const msg = document.createTextNode("Couldn't fly the plane automatically — ");
+    const fallbackLink = document.createElement("a");
+    fallbackLink.href = `mailto:shanonline99@gmail.com?subject=${subject}&body=${body}`;
+    fallbackLink.textContent = "tap here to send via Email ✉️";
+    fallbackLink.style.color = "#f7d070";
+    fallbackLink.style.textDecoration = "underline";
+    formError.appendChild(msg);
+    formError.appendChild(fallbackLink);
+  } finally {
+    sendPlaneBtn.disabled = false;
+    sendBtnText.textContent = "Fold & Send Paper Plane";
   }
 });
 

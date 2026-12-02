@@ -757,6 +757,874 @@ h1 span {
   box-shadow: 0 6px 22px rgba(232, 23, 75, 0.6);
 }
 
+/* 🌟 Our Journey Timeline */
+.journey-section {
+  display: none;
+  width: 100%;
+  max-width: 580px;
+  margin: 50px auto 30px;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.journey-section.visible {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.journey-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.journey-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  background: rgba(255, 98, 135, 0.15);
+  border: 1px solid rgba(255, 140, 169, 0.35);
+  border-radius: 20px;
+  color: #f7d070;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.journey-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 5vw, 32px);
+  color: #fff2f5;
+  margin: 0;
+  font-weight: normal;
+  text-shadow: 0 0 20px rgba(255, 120, 154, 0.3);
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  padding: 10px 0 10px 32px;
+  box-sizing: border-box;
+}
+
+/* Glowing central track line */
+.timeline-line {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 17px;
+  width: 3px;
+  background: linear-gradient(180deg, #ff789a 0%, #e8174b 50%, #f7d070 100%);
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(232, 23, 75, 0.5), 0 0 4px #ff789a;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Milestone Node Dot */
+.timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #381224 40%, #1a0815 100%);
+  border: 2px solid #ff789a;
+  box-shadow: 0 0 14px rgba(232, 23, 75, 0.6), inset 0 0 8px rgba(255, 120, 154, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(255, 120, 154, 0.9);
+  border-color: #f7d070;
+}
+
+.dot-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.pulse-dot {
+  border-color: #f7d070;
+  box-shadow: 0 0 16px rgba(247, 208, 112, 0.7);
+  animation: pulseNode 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseNode {
+  0% { transform: scale(1); box-shadow: 0 0 12px rgba(247, 208, 112, 0.6); }
+  100% { transform: scale(1.12); box-shadow: 0 0 22px rgba(247, 208, 112, 0.95), 0 0 35px rgba(232, 23, 75, 0.5); }
+}
+
+/* Glassmorphism Milestone Card */
+.timeline-card {
+  flex: 1;
+  margin-left: 20px;
+  background: rgba(36, 12, 28, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 140, 169, 0.25);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  text-align: left;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 140, 169, 0.55);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 20px rgba(232, 23, 75, 0.2);
+}
+
+.timeline-date {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #f7d070;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.timeline-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  color: #ff9bb6;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.timeline-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #ecd5e0;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Highlight Card for the Blooming Rose */
+.highlight-card {
+  border-color: rgba(247, 208, 112, 0.45);
+  background: linear-gradient(145deg, rgba(48, 14, 34, 0.85), rgba(26, 8, 20, 0.8));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(247, 208, 112, 0.08);
+}
+
+.highlight-card .timeline-heading {
+  color: #ffd080;
+}
+
+/* Next Chapter Card & Button */
+.next-chapter-card {
+  border-color: rgba(255, 120, 154, 0.5);
+  background: linear-gradient(145deg, rgba(58, 14, 38, 0.9), rgba(30, 8, 24, 0.85));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(232, 23, 75, 0.35);
+}
+
+.next-chapter-card .timeline-heading {
+  color: #ff9bb6;
+}
+
+.next-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #ed2454, #a80c3b);
+  border: 1px solid #ff8ca9;
+  border-radius: 25px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 18px rgba(232, 23, 75, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.next-step-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(232, 23, 75, 0.7);
+  filter: brightness(1.1);
+}
+
+/* ✈️ Floating Paper Plane Trigger */
+.paper-plane-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, rgba(54, 15, 36, 0.92), rgba(28, 9, 22, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(247, 208, 112, 0.55);
+  border-radius: 40px;
+  color: #fff2f5;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(232, 23, 75, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-110vw, -45vh) rotate(-18deg) scale(0.75);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.paper-plane-fab.visible {
+  opacity: 1;
+  pointer-events: auto;
+  animation:
+    planeGlideIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    planeBob 3s ease-in-out 1.6s infinite;
+}
+
+.paper-plane-fab:hover {
+  border-color: #f7d070;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 32px rgba(247, 208, 112, 0.55);
+}
+
+.plane-glyph {
+  font-size: 17px;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px rgba(247, 208, 112, 0.7));
+}
+
+@keyframes planeGlideIn {
+  0% {
+    opacity: 0;
+    transform: translate(-85vw, -55vh) rotate(12deg) scale(0.7);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-18vw, -12vh) rotate(-8deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes planeBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Launching Paper Plane Animation */
+.launch-plane {
+  position: fixed;
+  left: 50%;
+  top: 55%;
+  font-size: 46px;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(247, 208, 112, 0.9));
+}
+
+.launch-plane.flying {
+  animation: flyAcrossSky 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes flyAcrossSky {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-40%, -65%) scale(1.15) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60vw, -75vh) scale(1.4) rotate(-25deg);
+  }
+}
+
+/* 🌹 Win-Win Real Rose Delivery Modal */
+.rose-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.rose-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rose-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 5, 14, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rose-modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(155deg, #2d0e22, #160713 75%);
+  border: 1px solid rgba(255, 140, 169, 0.38);
+  border-radius: 24px;
+  padding: 30px 24px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 0 40px rgba(232, 23, 75, 0.28);
+  text-align: center;
+  transform: scale(0.92) translateY(18px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 169, 0.35) transparent;
+}
+
+.rose-modal.active .rose-modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.rose-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 140, 169, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3c4d3;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.rose-modal-close:hover {
+  background: rgba(232, 23, 75, 0.25);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.rose-step {
+  display: none;
+}
+
+.rose-step.active {
+  display: block;
+  animation: fadeStepIn 0.35s ease;
+}
+
+@keyframes fadeStepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rose-modal-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(255, 98, 135, 0.14);
+  border: 1px solid rgba(255, 140, 169, 0.32);
+  border-radius: 20px;
+  color: #f7d070;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.rose-modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  color: #fff2f5;
+  margin: 0 0 8px;
+  font-weight: normal;
+}
+
+.rose-modal-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #dfc4d3;
+  line-height: 1.65;
+  margin: 0 0 20px;
+}
+
+/* Win-Win Two-Choice Cards */
+.winwin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.winwin-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 18px 18px;
+  border-radius: 18px;
+  background: rgba(45, 15, 34, 0.72);
+  border: 1px solid rgba(255, 140, 169, 0.28);
+  color: #fff2f5;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.winwin-option:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 140, 169, 0.75);
+  background: rgba(65, 18, 46, 0.85);
+  box-shadow: 0 10px 26px rgba(232, 23, 75, 0.28);
+}
+
+.winwin-option.featured-option {
+  border-color: rgba(247, 208, 112, 0.45);
+  background: linear-gradient(145deg, rgba(60, 16, 40, 0.85), rgba(32, 10, 24, 0.85));
+}
+
+.winwin-option.featured-option:hover {
+  border-color: #f7d070;
+  box-shadow: 0 12px 30px rgba(247, 208, 112, 0.22), 0 0 20px rgba(232, 23, 75, 0.25);
+}
+
+.winwin-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.winwin-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  color: #ff9bb6;
+  font-weight: 600;
+}
+
+.winwin-option.featured-option .winwin-heading {
+  color: #ffd88a;
+}
+
+.winwin-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  color: #dfd0d9;
+  line-height: 1.5;
+}
+
+.comfort-note {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11.5px;
+  color: #cfa9be;
+  margin: 6px 0 0;
+}
+
+/* Step 2 Form & Back Button */
+.step-back-btn {
+  display: block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  background: transparent;
+  border: none;
+  color: #ff9bb6;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.step-back-btn:hover {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #ffd3e0;
+  margin-bottom: 8px;
+}
+
+.weekend-pill {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(247, 208, 112, 0.16);
+  border: 1px solid rgba(247, 208, 112, 0.4);
+  color: #f7d070;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.optional-tag {
+  color: #b48ca1;
+  font-weight: 300;
+  font-size: 11.5px;
+}
+
+/* 🗓️ Custom Weekend-Only Calendar */
+.weekend-calendar {
+  background: rgba(20, 7, 17, 0.78);
+  border: 1px solid rgba(255, 140, 169, 0.28);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal-month-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15.5px;
+  color: #fff2f5;
+  letter-spacing: 0.4px;
+}
+
+.cal-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 140, 169, 0.3);
+  background: rgba(255, 98, 135, 0.12);
+  color: #ffd3e0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  background: rgba(232, 23, 75, 0.35);
+  border-color: #ff8ca9;
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.cal-weekdays {
+  margin-bottom: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  color: #8f6b7e;
+}
+
+.cal-weekdays .wknd-head {
+  color: #f7d070;
+  font-weight: 600;
+}
+
+.cal-day {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  color: #6b4c5d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.cal-day.empty {
+  visibility: hidden;
+}
+
+.cal-day.disabled {
+  color: #5a3f4e;
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cal-day.weekend-available {
+  background: rgba(255, 98, 135, 0.14);
+  border-color: rgba(247, 208, 112, 0.35);
+  color: #ffe8ef;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.cal-day.weekend-available:hover {
+  background: rgba(232, 23, 75, 0.4);
+  border-color: #f7d070;
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(247, 208, 112, 0.35);
+}
+
+.cal-day.selected {
+  background: linear-gradient(135deg, #ed2454, #a80c3b);
+  border-color: #f7d070;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(232, 23, 75, 0.7), 0 0 8px rgba(247, 208, 112, 0.5);
+  transform: scale(1.06);
+}
+
+.selected-date-display {
+  margin: 8px 0 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #f7d070;
+  text-align: center;
+}
+
+/* Place Suggestion Chips */
+.place-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.place-chip {
+  padding: 6px 11px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 140, 169, 0.3);
+  background: rgba(255, 98, 135, 0.1);
+  color: #f5d3df;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.place-chip:hover,
+.place-chip.active {
+  background: rgba(232, 23, 75, 0.35);
+  border-color: #f7d070;
+  color: #ffffff;
+}
+
+/* Form Inputs */
+.form-textarea,
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 140, 169, 0.3);
+  background: rgba(18, 6, 15, 0.8);
+  color: #fff2f5;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-textarea::placeholder,
+.form-input::placeholder {
+  color: #9e788d;
+}
+
+.form-textarea:focus,
+.form-input:focus {
+  border-color: #f7d070;
+  box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.15);
+}
+
+.form-error {
+  min-height: 18px;
+  margin: 0 0 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #ff8aa8;
+  text-align: center;
+}
+
+/* Fold & Send Button */
+.send-plane-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 30px;
+  border: 1px solid #ff9bb6;
+  background: linear-gradient(135deg, #ed2454, #a80c3b);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(232, 23, 75, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+
+.send-plane-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(232, 23, 75, 0.65);
+}
+
+.send-plane-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Step 3 Success View */
+.success-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.success-rose {
+  font-size: 32px;
+  margin-left: -6px;
+}
+
+.success-details {
+  background: rgba(20, 7, 17, 0.75);
+  border: 1px solid rgba(247, 208, 112, 0.35);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  color: #f3dbe6;
+  line-height: 1.75;
+}
+
+.success-details strong {
+  color: #f7d070;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-link-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 28px;
+  border: 1px solid rgba(247, 208, 112, 0.55);
+  background: rgba(247, 208, 112, 0.14);
+  color: #ffd88a;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.date-link-btn:hover {
+  background: rgba(247, 208, 112, 0.24);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .paper-plane-fab {
+    right: 14px;
+    bottom: 16px;
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  .rose-modal-card {
+    padding: 26px 18px 22px;
+  }
+  .cal-day {
+    height: 31px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 24px;
+  }
+  .timeline-line {
+    left: 12px;
+  }
+  .timeline-dot {
+    left: -24px;
+    width: 32px;
+    height: 32px;
+  }
+  .dot-icon {
+    font-size: 14px;
+  }
+  .timeline-card {
+    margin-left: 16px;
+    padding: 15px 18px;
+  }
+  .timeline-heading {
+    font-size: 16.5px;
+  }
+  .timeline-text {
+    font-size: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

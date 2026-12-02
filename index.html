@@ -103,6 +103,203 @@
       </div>
     </section>
 
+    <!-- Our Journey Timeline Section -->
+    <section class="journey-section" id="journeySection">
+      <div class="journey-header">
+        <span class="journey-badge">Our Story So Far ✨</span>
+        <h2 class="journey-title">Little Moments That Mattered</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <!-- Milestone 1: September -->
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-icon">💬</span>
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-date">September 🍂</span>
+            <h3 class="timeline-heading">First Hello</h3>
+            <p class="timeline-text">Where it all began — gathering the courage to text you for the very first time.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 2: Nov 25 -->
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-icon">📸</span>
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-date">November 25 💫</span>
+            <h3 class="timeline-heading">Followed on Instagram</h3>
+            <p class="timeline-text">Seeing your notification pop up on my screen... made my entire day.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 3: Nov 27 -->
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-icon">🌹</span>
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-date">November 27 🌹</span>
+            <h3 class="timeline-heading">First Virtual Rose</h3>
+            <p class="timeline-text">The day I gave you your very first digital blooming rose... one that never fades.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 4: Nov 27 -->
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-icon">📱</span>
+          </div>
+          <div class="timeline-card highlight-card">
+            <span class="timeline-date">November 27 💌</span>
+            <h3 class="timeline-heading">Added on WhatsApp</h3>
+            <p class="timeline-text">Unlocking a new chapter — moving over to WhatsApp and chatting with you.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 5: Real Rose Next Chapter -->
+        <div class="timeline-item">
+          <div class="timeline-dot pulse-dot">
+            <span class="dot-icon">✈️</span>
+          </div>
+          <div class="timeline-card next-chapter-card">
+            <span class="timeline-date">Next Chapter ✨</span>
+            <h3 class="timeline-heading">A Real Rose Is Waiting</h3>
+            <p class="timeline-text">A digital rose never fades, but I'd love to get a real one to you — delivered or in
+              person, whichever you prefer.</p>
+            <button type="button" class="next-step-btn" id="openRoseModalFromTimeline">✈️ Choose How to Receive It
+              🌹</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Flying Paper Plane Trigger (appears after rose blooms) -->
+    <button type="button" class="paper-plane-fab" id="paperPlaneFab" aria-label="Open real rose delivery options">
+      <span class="plane-glyph" aria-hidden="true">✈️</span>
+      <span class="plane-fab-text">Real rose for you? 🌹</span>
+    </button>
+
+    <!-- Launching Paper Plane Element (plays when form is sent) -->
+    <div class="launch-plane" id="launchPlane" aria-hidden="true">✈️</div>
+
+    <!-- Win-Win Two-Choice Real Rose Delivery Modal -->
+    <div class="rose-modal" id="realRoseModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="rose-modal-backdrop" id="realRoseBackdrop"></div>
+      <div class="rose-modal-card">
+        <button type="button" class="rose-modal-close" id="realRoseClose" aria-label="Close">✕</button>
+
+        <!-- Step 1: Win-Win Two-Choice Selection -->
+        <div class="rose-step active" id="stepChoice">
+          <span class="rose-modal-badge">Special Delivery ✈️🌹</span>
+          <h3 class="rose-modal-title">A Real Rose for Jaanu</h3>
+          <p class="rose-modal-subtitle">
+            This digital rose is yours forever, but I'd love to get you a real one too. Pick whichever feels most
+            comfortable for you:
+          </p>
+
+          <div class="winwin-grid">
+            <button type="button" class="winwin-option" id="chooseDeliveryBtn">
+              <span class="winwin-icon">🚚🌹</span>
+              <span class="winwin-heading">Deliver the Real Rose to Me</span>
+            </button>
+
+            <button type="button" class="winwin-option featured-option" id="chooseInPersonBtn">
+              <span class="winwin-icon">🤝✨</span>
+              <span class="winwin-heading">Hand It to Me in Person</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Weekend Calendar & Place/Address Form -->
+        <div class="rose-step" id="stepForm">
+          <button type="button" class="step-back-btn" id="stepBackBtn">← Change choice</button>
+
+          <span class="rose-modal-badge" id="formBadge">Real Rose Delivery 🚚</span>
+          <h3 class="rose-modal-title" id="formTitle">Where & When?</h3>
+          <p class="rose-modal-subtitle" id="formSubtitle">
+            Pick any upcoming weekend (Sat / Sun) — that's when I'm free for you!
+          </p>
+
+          <form id="realRoseForm" novalidate>
+            <!-- Custom Weekend-Only Calendar (only for In-Person mode) -->
+            <div class="form-group" id="calendarGroup">
+              <label class="form-label">1. Select a Weekend Date <span class="weekend-pill">Sat & Sun
+                  only</span></label>
+              <div class="weekend-calendar" id="weekendCalendar">
+                <div class="cal-header">
+                  <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Previous month">‹</button>
+                  <span class="cal-month-label" id="calMonthLabel">December 2026</span>
+                  <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Next month">›</button>
+                </div>
+                <div class="cal-weekdays">
+                  <span class="wknd-head">Su</span>
+                  <span>Mo</span>
+                  <span>Tu</span>
+                  <span>We</span>
+                  <span>Th</span>
+                  <span>Fr</span>
+                  <span class="wknd-head">Sa</span>
+                </div>
+                <div class="cal-days" id="calDays"></div>
+              </div>
+              <p class="selected-date-display" id="selectedDateDisplay">Tap any glowing Saturday or Sunday above ✨</p>
+            </div>
+
+            <!-- Place / Address Input -->
+            <div class="form-group">
+              <label class="form-label" for="placeInput" id="placeLabel">2. Where should I send it?</label>
+
+              <!-- Quick Place Vibe Chips (shown for In-Person mode) -->
+              <div class="place-chips" id="placeChips" style="display: none;">
+                <button type="button" class="place-chip" data-place="Cozy Café ☕">☕ Cozy Café</button>
+                <button type="button" class="place-chip" data-place="Coffee & Ice Cream 🍦">🍦 Coffee & Ice
+                  Cream</button>
+                <button type="button" class="place-chip" data-place="Park or Beach Walk 🌅">🌅 Beach / Park
+                  Walk</button>
+                <button type="button" class="place-chip" data-place="Lunch or Dinner Spot 🍽️">🍽️ Dinner Spot</button>
+                <button type="button" class="place-chip" data-place="Surprise Me ✨">✨ Surprise Me</button>
+              </div>
+
+              <textarea id="placeInput" class="form-textarea" rows="2"
+                placeholder="Home, office, or any drop-off spot you're comfortable sharing..."></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <button type="submit" class="send-plane-btn" id="sendPlaneBtn">
+              <span class="btn-plane-icon">✈️</span>
+              <span id="sendBtnText">Fold & Send Paper Plane</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 3: Sent Confirmation Screen -->
+        <div class="rose-step" id="stepSuccess">
+          <div class="success-icon-wrap">
+            <span class="success-plane">✈️</span>
+            <span class="success-rose">🌹</span>
+          </div>
+          <span class="rose-modal-badge">Paper Plane Delivered ✨</span>
+          <h3 class="rose-modal-title">Sent Across the Stars!</h3>
+          <p class="rose-modal-subtitle" id="successSummary">
+            Got it, Jaanu! Can't wait to get that real rose to you.
+          </p>
+
+          <div class="success-details" id="successDetails"></div>
+
+          <div class="success-actions">
+            <button type="button" class="reason-close-btn" id="successCloseBtn">Back to Your Rose 🌹</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Modal for "Reasons Why You're Special" Petal Notes -->
     <div class="reason-modal" id="reasonModal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="reason-backdrop" id="reasonBackdrop"></div>
