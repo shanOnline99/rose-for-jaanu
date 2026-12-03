@@ -300,6 +300,75 @@
       </div>
     </div>
 
+    <!-- One-Time Heartfelt Apology Popup -->
+    <div class="sorry-modal" id="sorryModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="sorry-backdrop" id="sorryBackdrop"></div>
+      <div class="sorry-card">
+        <button type="button" class="rose-modal-close" id="sorryCloseBtn" aria-label="Close">✕</button>
+
+        <!-- Apology Content & Reply Form -->
+        <div class="sorry-view active" id="sorryFormView">
+          <div class="sorry-emblem" aria-hidden="true">
+            <span class="sorry-halo"></span>
+            <span class="sorry-heart">🤍</span>
+            <span class="sorry-rose">🌹</span>
+          </div>
+
+          <span class="sorry-badge">A One-Time Honest Note 🤍</span>
+          <h2 class="sorry-title">I'm Truly Sorry, Jaanu</h2>
+
+          <div class="sorry-body">
+            <p>
+              Before anything else, I wanted to clear the air honestly.
+            </p>
+            <p>
+              I know it felt like I shared your personal things with others — I promise you, <strong>I never did and I never would</strong>. Your privacy and trust mean too much to me.
+            </p>
+            <p>
+              The only reason I told you what I had mentioned to my friend was because I wanted to be completely open and honest with you, not hide anything. I'm genuinely sorry for the misunderstanding and for making you feel uneasy even for a moment.
+            </p>
+          </div>
+
+          <div class="sorry-promise">🔒 Your trust is always safe with me.</div>
+
+          <form class="sorry-form" id="sorryForm" novalidate>
+            <label class="sorry-label" for="sorryMsgInput">
+              If there's anything on your mind — even if you're still upset — you can tell me here:
+            </label>
+            <textarea id="sorryMsgInput" class="sorry-textarea" rows="3"
+              placeholder="Write anything you want to say to me... (optional)"></textarea>
+
+            <p class="form-error" id="sorryError" role="alert"></p>
+
+            <div class="sorry-actions">
+              <button type="submit" class="sorry-send-btn" id="sorrySendBtn">
+                <span id="sorrySendText">Send My Message 💌</span>
+              </button>
+              <button type="button" class="sorry-skip-btn" id="sorrySkipBtn">
+                Continue to Your Rose 🌹
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Reply Sent Confirmation -->
+        <div class="sorry-view" id="sorryThanksView">
+          <div class="sorry-emblem" aria-hidden="true">
+            <span class="sorry-halo"></span>
+            <span class="sorry-heart">💌</span>
+          </div>
+          <span class="sorry-badge">Message Received 🤍</span>
+          <h2 class="sorry-title">Thank You for Telling Me</h2>
+          <p class="sorry-thanks-text">
+            I got your message, Jaanu. I truly appreciate your honesty and I'll always respect your feelings.
+          </p>
+          <button type="button" class="sorry-send-btn" id="sorryDoneBtn">
+            Continue to Your Rose 🌹
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Modal for "Reasons Why You're Special" Petal Notes -->
     <div class="reason-modal" id="reasonModal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="reason-backdrop" id="reasonBackdrop"></div>

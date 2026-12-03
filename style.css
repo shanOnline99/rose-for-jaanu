@@ -1625,6 +1625,266 @@ h1 span {
   }
 }
 
+/* 🤍 One-Time Heartfelt Apology Popup */
+.sorry-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.sorry-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sorry-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 4, 13, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sorry-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(155deg, #281022, #150714 78%);
+  border: 1px solid rgba(255, 224, 235, 0.28);
+  border-radius: 24px;
+  padding: 32px 24px 26px;
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.85), 0 0 42px rgba(255, 175, 200, 0.16);
+  text-align: center;
+  transform: scale(0.92) translateY(18px);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 180, 205, 0.3) transparent;
+}
+
+.sorry-modal.active .sorry-card {
+  transform: scale(1) translateY(0);
+}
+
+.sorry-view {
+  display: none;
+}
+
+.sorry-view.active {
+  display: block;
+  animation: fadeStepIn 0.35s ease;
+}
+
+.sorry-emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 10px;
+}
+
+.sorry-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 240, 0.28) 0%, transparent 72%);
+  animation: sorryPulse 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes sorryPulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.18); opacity: 1; }
+}
+
+.sorry-heart {
+  font-size: 40px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
+}
+
+.sorry-rose {
+  font-size: 24px;
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+  z-index: 2;
+  filter: drop-shadow(0 0 8px rgba(232, 23, 75, 0.6));
+}
+
+.sorry-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(255, 235, 243, 0.1);
+  border: 1px solid rgba(255, 215, 230, 0.3);
+  border-radius: 20px;
+  color: #f7d070;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sorry-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  color: #fff5f8;
+  margin: 0 0 14px;
+  font-weight: normal;
+}
+
+.sorry-body {
+  text-align: left;
+  background: rgba(18, 6, 16, 0.55);
+  border: 1px solid rgba(255, 190, 210, 0.16);
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.sorry-body p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #ebd6e1;
+  line-height: 1.72;
+  margin: 0 0 10px;
+}
+
+.sorry-body p:last-child {
+  margin-bottom: 0;
+}
+
+.sorry-body strong {
+  color: #ffd6e4;
+  font-weight: 500;
+}
+
+.sorry-promise {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #f7d070;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+.sorry-form {
+  text-align: left;
+}
+
+.sorry-label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  color: #f5ccd9;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.sorry-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 190, 210, 0.3);
+  background: rgba(16, 6, 15, 0.82);
+  color: #fff2f5;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.sorry-textarea::placeholder {
+  color: #9e788d;
+}
+
+.sorry-textarea:focus {
+  border-color: #f7d070;
+  box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.14);
+}
+
+.sorry-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.sorry-send-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #ff9bb6;
+  background: linear-gradient(135deg, #ed2454, #a80c3b);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(232, 23, 75, 0.4);
+  transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+
+.sorry-send-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(232, 23, 75, 0.6);
+}
+
+.sorry-send-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.sorry-skip-btn {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 190, 210, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6c6d5;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sorry-skip-btn:hover {
+  background: rgba(255, 140, 169, 0.14);
+  border-color: rgba(255, 140, 169, 0.55);
+  color: #ffffff;
+}
+
+.sorry-thanks-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #ebd6e1;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+@media (max-width: 480px) {
+  .sorry-card {
+    padding: 26px 18px 22px;
+  }
+  .sorry-title {
+    font-size: 23px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

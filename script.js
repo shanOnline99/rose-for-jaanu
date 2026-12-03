@@ -417,7 +417,7 @@ window.addEventListener("touchmove", (e) => {
 // Click anywhere for a delicate mini burst
 window.addEventListener("click", (e) => {
   // Only burst if not clicking buttons or interactive elements
-  if (!e.target.closest("button, a, input, textarea, .wax-seal, .petal, .rose-modal-card")) {
+  if (!e.target.closest("button, a, input, textarea, .wax-seal, .petal, .rose-modal-card, .sorry-card")) {
     createBurst(e.clientX, e.clientY, 10);
   }
 });
@@ -777,6 +777,131 @@ realRoseForm.addEventListener("submit", async (e) => {
   } finally {
     sendPlaneBtn.disabled = false;
     sendBtnText.textContent = "Fold & Send Paper Plane";
+  }
+});
+
+// ==========================================
+// 7. 🤍 One-Time Heartfelt Apology Popup
+// ==========================================
+const SORRY_SEEN_KEY = "jaanu_sorry_note_seen_v1";
+
+const sorryModal = document.getElementById("sorryModal");
+const sorryBackdrop = document.getElementById("sorryBackdrop");
+const sorryCloseBtn = document.getElementById("sorryCloseBtn");
+const sorryFormView = document.getElementById("sorryFormView");
+const sorryThanksView = document.getElementById("sorryThanksView");
+const sorryForm = document.getElementById("sorryForm");
+const sorryMsgInput = document.getElementById("sorryMsgInput");
+const sorryError = document.getElementById("sorryError");
+const sorrySendBtn = document.getElementById("sorrySendBtn");
+const sorrySendText = document.getElementById("sorrySendText");
+const sorrySkipBtn = document.getElementById("sorrySkipBtn");
+const sorryDoneBtn = document.getElementById("sorryDoneBtn");
+
+function markSorrySeen() {
+  try {
+    localStorage.setItem(SORRY_SEEN_KEY, "true");
+  } catch (e) {
+    // Ignore storage errors in private mode
+  }
+}
+
+function openSorryModal() {
+  sorryModal.classList.add("active");
+  sorryModal.setAttribute("aria-hidden", "false");
+}
+
+function closeSorryModal() {
+  markSorrySeen();
+  sorryModal.classList.remove("active");
+  sorryModal.setAttribute("aria-hidden", "true");
+}
+
+sorryCloseBtn.addEventListener("click", closeSorryModal);
+sorryBackdrop.addEventListener("click", closeSorryModal);
+sorrySkipBtn.addEventListener("click", closeSorryModal);
+sorryDoneBtn.addEventListener("click", closeSorryModal);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sorryModal.classList.contains("active")) {
+    closeSorryModal();
+  }
+});
+
+// Show automatically ONE TIME on first visit (or anytime with ?sorry=1 for testing)
+(function initOneTimeSorryPopup() {
+  const params = new URLSearchParams(window.location.search);
+  const forceShow = params.get("sorry") === "1";
+  let alreadySeen = false;
+
+  try {
+    alreadySeen = localStorage.getItem(SORRY_SEEN_KEY) === "true";
+  } catch (e) {
+    alreadySeen = false;
+  }
+
+  if (forceShow || !alreadySeen) {
+    setTimeout(() => {
+      openSorryModal();
+    }, 650);
+  }
+})();
+
+// Send Jaanu's reply straight to shanonline99@gmail.com via Web3Forms
+sorryForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  sorryError.textContent = "";
+
+  const messageText = sorryMsgInput.value.trim();
+  if (!messageText) {
+    sorryError.textContent = "Write a quick message above, or tap 'Continue to Your Rose' below 🤍";
+    sorryMsgInput.focus();
+    return;
+  }
+
+  sorrySendBtn.disabled = true;
+  sorrySendText.textContent = "Sending your message... 💌";
+
+  const formData = new FormData();
+  formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+  formData.append("subject", "🤍 Reply from Jaanu (Apology Note)");
+  formData.append("from_name", "A Rose for Jaanu 🤍");
+  formData.append("Message_From_Jaanu", messageText);
+
+  try {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Accept: "application/json"
+      },
+      body: formData
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Could not send message");
+    }
+
+    markSorrySeen();
+    createBurst(window.innerWidth / 2, window.innerHeight / 2, 20);
+    sorryFormView.classList.remove("active");
+    sorryThanksView.classList.add("active");
+  } catch (err) {
+    const subject = encodeURIComponent("Reply from Jaanu");
+    const body = encodeURIComponent(messageText);
+
+    sorryError.innerHTML = "";
+    const msg = document.createTextNode("Couldn't send automatically — ");
+    const link = document.createElement("a");
+    link.href = `mailto:shanonline99@gmail.com?subject=${subject}&body=${body}`;
+    link.textContent = "tap here to send via Email ✉️";
+    link.style.color = "#f7d070";
+    link.style.textDecoration = "underline";
+    sorryError.appendChild(msg);
+    sorryError.appendChild(link);
+  } finally {
+    sorrySendBtn.disabled = false;
+    sorrySendText.textContent = "Send My Message 💌";
   }
 });
 
