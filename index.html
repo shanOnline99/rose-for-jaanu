@@ -155,63 +155,85 @@
           <div class="timeline-dot">
             <span class="dot-icon">📱</span>
           </div>
-          <div class="timeline-card highlight-card">
+          <div class="timeline-card">
             <span class="timeline-date">November 27 💌</span>
             <h3 class="timeline-heading">Added on WhatsApp</h3>
             <p class="timeline-text">Unlocking a new chapter — moving over to WhatsApp and chatting with you.</p>
           </div>
         </div>
 
-        <!-- Milestone 5: Real Rose Next Chapter -->
+        <!-- Milestone 5: Dec 3 - First Real Rose -->
         <div class="timeline-item">
           <div class="timeline-dot pulse-dot">
-            <span class="dot-icon">✈️</span>
+            <span class="dot-icon">🌹</span>
+          </div>
+          <div class="timeline-card highlight-card">
+            <span class="timeline-date">December 3 🌹</span>
+            <h3 class="timeline-heading">The First Real Rose</h3>
+            <p class="timeline-text">From a blooming rose on a screen to a real rose for you — a memory I'll never forget.</p>
+            <div class="timeline-photo-frame">
+              <img src="first_rose.jpeg" alt="The first real rose for Jaanu" class="timeline-photo" loading="lazy">
+              <span class="timeline-photo-caption">From a screen to your hands ✨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 6: Next Chapter -->
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <span class="dot-icon">✨</span>
           </div>
           <div class="timeline-card next-chapter-card">
             <span class="timeline-date">Next Chapter ✨</span>
-            <h3 class="timeline-heading">A Real Rose Is Waiting</h3>
-            <p class="timeline-text">A digital rose never fades, but I'd love to get a real one to you — delivered or in
-              person, whichever you prefer.</p>
-            <button type="button" class="next-step-btn" id="openRoseModalFromTimeline">✈️ Choose How to Receive It
-              🌹</button>
+            <h3 class="timeline-heading">Seeing You for Real</h3>
+            <p class="timeline-text">The virtual rose bloomed and the real rose reached you — the next chapter is
+              finally meeting you in person.</p>
+            <button type="button" class="next-step-btn" id="openRoseModalFromTimeline">✈️ Plan Our Weekend Date
+              ✨</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Floating Flying Paper Plane Trigger (appears after rose blooms) -->
-    <button type="button" class="paper-plane-fab" id="paperPlaneFab" aria-label="Open real rose delivery options">
+    <button type="button" class="paper-plane-fab" id="paperPlaneFab" aria-label="Plan our weekend date">
       <span class="plane-glyph" aria-hidden="true">✈️</span>
-      <span class="plane-fab-text">Real rose for you? 🌹</span>
+      <span class="plane-fab-text">Weekend date? ✨</span>
     </button>
 
     <!-- Launching Paper Plane Element (plays when form is sent) -->
     <div class="launch-plane" id="launchPlane" aria-hidden="true">✈️</div>
 
-    <!-- Win-Win Two-Choice Real Rose Delivery Modal -->
+    <!-- Next Chapter Date Modal -->
     <div class="rose-modal" id="realRoseModal" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="rose-modal-backdrop" id="realRoseBackdrop"></div>
       <div class="rose-modal-card">
         <button type="button" class="rose-modal-close" id="realRoseClose" aria-label="Close">✕</button>
 
-        <!-- Step 1: Win-Win Two-Choice Selection -->
+        <!-- Step 1: Chapters Selection (Delivery Completed & Locked, Date Unlocked) -->
         <div class="rose-step active" id="stepChoice">
-          <span class="rose-modal-badge">Special Delivery ✈️🌹</span>
-          <h3 class="rose-modal-title">A Real Rose for Jaanu</h3>
+          <span class="rose-modal-badge">Next Chapter ✈️✨</span>
+          <h3 class="rose-modal-title">Seeing You for Real</h3>
           <p class="rose-modal-subtitle">
-            This digital rose is yours forever, but I'd love to get you a real one too. Pick whichever feels most
-            comfortable for you:
+            The real rose is already yours — only one chapter is left to unlock:
           </p>
 
           <div class="winwin-grid">
-            <button type="button" class="winwin-option" id="chooseDeliveryBtn">
-              <span class="winwin-icon">🚚🌹</span>
+            <button type="button" class="winwin-option completed-locked" id="chooseDeliveryBtn" disabled
+              aria-disabled="true">
+              <div class="winwin-top-row">
+                <span class="winwin-icon">🚚🌹</span>
+                <span class="status-pill locked-pill">✓ Completed • Locked 🔒</span>
+              </div>
               <span class="winwin-heading">Deliver the Real Rose to Me</span>
             </button>
 
             <button type="button" class="winwin-option featured-option" id="chooseInPersonBtn">
-              <span class="winwin-icon">🤝✨</span>
-              <span class="winwin-heading">Hand It to Me in Person</span>
+              <div class="winwin-top-row">
+                <span class="winwin-icon">🤝✨</span>
+                <span class="status-pill unlocked-pill">Unlocked • Tap to Plan ✨</span>
+              </div>
+              <span class="winwin-heading">Meet Me on a Weekend Date</span>
             </button>
           </div>
         </div>

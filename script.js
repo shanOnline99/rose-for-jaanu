@@ -617,34 +617,24 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Configure Step 2 based on Win-Win Choice
+// Configure Step 2 (Only Weekend Date / In-Person is unlocked)
 function enterFormStep(mode) {
-  selectedMode = mode;
+  if (mode !== "in-person") return;
+  selectedMode = "in-person";
   formError.textContent = "";
 
-  if (mode === "delivery") {
-    formBadge.textContent = "Real Rose Delivery 🚚🌹";
-    formTitle.textContent = "Where Should I Send It?";
-    formSubtitle.textContent = "Share any address or drop-off spot you're comfortable with.";
-    calendarGroup.style.display = "none";
-    placeLabel.textContent = "Delivery Address or Drop-off Spot";
-    placeInput.placeholder = "Home, workplace, or any spot you're comfortable sharing...";
-    placeChips.style.display = "none";
-  } else {
-    formBadge.textContent = "Weekend Rose Meetup 🤝✨";
-    formTitle.textContent = "Let's Pick a Weekend & Place!";
-    formSubtitle.textContent = "I'm free on weekends — pick a Saturday or Sunday and a place you like.";
-    calendarGroup.style.display = "block";
-    placeLabel.textContent = "2. Where Would You Like to Meet?";
-    placeInput.placeholder = "Type a café, restaurant, park, or tap a vibe above...";
-    placeChips.style.display = "flex";
-    renderWeekendCalendar();
-  }
+  formBadge.textContent = "Weekend Date ✈️✨";
+  formTitle.textContent = "Let's Pick a Weekend & Place!";
+  formSubtitle.textContent = "I'm free on weekends — pick a Saturday or Sunday and a place you like.";
+  calendarGroup.style.display = "block";
+  placeLabel.textContent = "2. Where Would You Like to Meet?";
+  placeInput.placeholder = "Type a café, restaurant, park, or tap a vibe above...";
+  placeChips.style.display = "flex";
+  renderWeekendCalendar();
 
   showModalStep(stepForm);
 }
 
-chooseDeliveryBtn.addEventListener("click", () => enterFormStep("delivery"));
 chooseInPersonBtn.addEventListener("click", () => enterFormStep("in-person"));
 stepBackBtn.addEventListener("click", () => {
   formError.textContent = "";
@@ -711,24 +701,15 @@ realRoseForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  const choiceLabel = isInPerson
-    ? "Hand Real Rose in Person (Weekend Date) 🤝✨"
-    : "Deliver Real Rose to Me 🚚🌹";
+  const choiceLabel = "Meet in Person (Weekend Date) 🤝✨";
 
   const formData = new FormData();
   formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-  formData.append(
-    "subject",
-    isInPerson
-      ? `🌹 Jaanu's Real Rose Meetup (${selectedWeekendText})`
-      : "🌹 Jaanu's Real Rose Delivery Address"
-  );
+  formData.append("subject", `✨ Jaanu's Weekend Date Plan (${selectedWeekendText})`);
   formData.append("from_name", "A Rose for Jaanu 🌹");
   formData.append("Choice", choiceLabel);
-  if (isInPerson) {
-    formData.append("Weekend Date", selectedWeekendText);
-  }
-  formData.append(isInPerson ? "Meetup Place" : "Delivery Address", placeValue);
+  formData.append("Weekend Date", selectedWeekendText);
+  formData.append("Meetup Place", placeValue);
 
   sendPlaneBtn.disabled = true;
   sendBtnText.textContent = "Folding paper plane... ✈️";
@@ -748,21 +729,20 @@ realRoseForm.addEventListener("submit", async (e) => {
     }
 
     triggerPaperPlaneFlight();
-    populateSuccessDetails(choiceLabel, isInPerson ? selectedWeekendText : "", placeValue);
+    populateSuccessDetails(choiceLabel, selectedWeekendText, placeValue);
 
-    successSummary.textContent = isInPerson
-      ? "It's a weekend plan, Jaanu! Can't wait to hand you that real rose in person 🌹"
-      : "Got your delivery details, Jaanu! Your real rose will be on its way soon 🌹";
+    successSummary.textContent =
+      "It's a weekend date, Jaanu! Can't wait to finally see you for real ✨";
 
     showModalStep(stepSuccess);
   } catch (err) {
     // Graceful mailto fallback if offline or opened via file://
-    const subject = encodeURIComponent(
-      isInPerson ? `Real Rose Meetup - ${selectedWeekendText}` : "Real Rose Delivery for Jaanu"
-    );
-    const bodyLines = [`Choice: ${choiceLabel}`];
-    if (isInPerson) bodyLines.push(`Weekend Date: ${selectedWeekendText}`);
-    bodyLines.push(`${isInPerson ? "Place" : "Address"}: ${placeValue}`);
+    const subject = encodeURIComponent(`Weekend Date with Jaanu - ${selectedWeekendText}`);
+    const bodyLines = [
+      `Choice: ${choiceLabel}`,
+      `Weekend Date: ${selectedWeekendText}`,
+      `Place: ${placeValue}`
+    ];
     const body = encodeURIComponent(bodyLines.join("\n"));
 
     formError.innerHTML = "";

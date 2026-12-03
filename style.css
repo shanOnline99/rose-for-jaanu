@@ -933,6 +933,41 @@ h1 span {
   color: #ffd080;
 }
 
+/* Framed Memory Photo inside Timeline Card */
+.timeline-photo-frame {
+  margin-top: 14px;
+  padding: 8px 8px 12px;
+  background: rgba(251, 248, 243, 0.96);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(247, 208, 112, 0.2);
+  transform: rotate(-1.2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  max-width: 280px;
+}
+
+.timeline-photo-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(255, 140, 169, 0.35);
+}
+
+.timeline-photo {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.timeline-photo-caption {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Caveat', cursive, Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #3b2832;
+  text-align: center;
+}
+
 /* Next Chapter Card & Button */
 .next-chapter-card {
   border-color: rgba(255, 120, 154, 0.5);
@@ -1223,6 +1258,56 @@ h1 span {
 .winwin-option.featured-option:hover {
   border-color: #f7d070;
   box-shadow: 0 12px 30px rgba(247, 208, 112, 0.22), 0 0 20px rgba(232, 23, 75, 0.25);
+}
+
+.winwin-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.locked-pill {
+  background: rgba(110, 210, 150, 0.14);
+  border: 1px solid rgba(130, 230, 170, 0.35);
+  color: #a8f0c6;
+}
+
+.unlocked-pill {
+  background: rgba(247, 208, 112, 0.18);
+  border: 1px solid rgba(247, 208, 112, 0.5);
+  color: #ffd88a;
+}
+
+.winwin-option.completed-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: rgba(30, 12, 24, 0.55);
+  border-color: rgba(160, 130, 145, 0.22);
+  filter: grayscale(0.25);
+}
+
+.winwin-option.completed-locked:hover {
+  transform: none;
+  border-color: rgba(160, 130, 145, 0.22);
+  background: rgba(30, 12, 24, 0.55);
+  box-shadow: none;
+}
+
+.winwin-option.completed-locked .winwin-heading {
+  color: #bda3b0;
+  text-decoration: line-through;
+  text-decoration-color: rgba(168, 240, 198, 0.6);
 }
 
 .winwin-icon {
